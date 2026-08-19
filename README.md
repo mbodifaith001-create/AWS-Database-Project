@@ -109,8 +109,11 @@ Linux command-line operations
 Secure cloud database administration
 
 📌 Project Outcome
+
 Successfully deployed a cloud-hosted relational database, configured secure EC2-to-RDS connectivity, designed normalized tables, inserted sample data, and executed SQL joins to retrieve meaningful insights.
 
 👤 Author
+
 Faith Felix Mbodi
+
 Cloud Computing Practioner | AWS Learner | IT Student
