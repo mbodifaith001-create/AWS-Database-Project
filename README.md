@@ -1,119 +1,45 @@
-# AWS-Database-Project.
+# AWS RDS Database Deployment and SQL Management
 
-📘 AWS RDS Database Deployment & SQL Management (Aurora/MySQL)
-Overview
-This project demonstrates how to deploy a fully managed relational database using Amazon RDS (Aurora/MySQL) and connect to it securely from an Amazon EC2 Linux instance. It includes database design, SQL operations, and relational joins to showcase cloud database administration skills.
+## Project Overview
+This project demonstrates how to design and deploy a fully managed relational database using Amazon RDS (Aurora/MySQL) on AWS. It covers setting up secure database connectivity from an Amazon EC2 Linux instance, designing relational database tables, inserting sample datasets, and executing SQL joins.
 
-🚀 Features
-AWS RDS (Aurora/MySQL) deployment
+## Project Architecture
+## Technologies Used
+* **Cloud & Database:** AWS RDS, Amazon Aurora / MySQL, AWS VPC, Security Groups
+* **Compute & OS:** Amazon EC2 (Amazon Linux), Linux, SSH
+* **Querying & Tools:** MariaDB Client, SQL
 
-Secure EC2-to-RDS connectivity
+## Implementation Steps
 
-MariaDB/MySQL client installation
+### 1. Provision Amazon RDS
+* Created an Amazon Aurora/MySQL database in the Lab VPC using a `db.t3.micro` instance.
+* Configured General Purpose SSD Storage and assigned dedicated Security Groups.
 
-Database schema design
-
-SQL data insertion & retrieval
-
-INNER JOIN operations
-
-VPC & Security Group configuration
-
-🏗️ Architecture
-Code
-User
-   │
-   ▼
-SSH
-   │
-Amazon EC2 (Linux)
-   │
-MariaDB/MySQL Client
-   │
-Amazon RDS (Aurora/MySQL)
-   │
-SQL Database
-
-🔧 Implementation Steps
-1. Provision RDS (Aurora/MySQL)
-Dev/Test template
-
-db.t3.micro instance
-
-General Purpose SSD
-
-Lab VPC
-
-Security Group configuration
-
-2. Configure Secure Connectivity
-Updated inbound rules to allow EC2 access
-
-Connected to EC2 via SSH
-
-Installed MariaDB client:
-
-Code
-sudo yum install mariadb -y
-
-3. Connect to RDS
-Code
-mysql -u admin -p -h <RDS-ENDPOINT>
-
-4. Database Design
-Code
-CREATE DATABASE student_records;
+### 2. Configure Connectivity & Access
+* Updated Security Group rules to allow EC2-to-RDS communication.
+* Connected to the Linux EC2 instance using SSH and installed the MariaDB client:
+  ```bash
+  sudo yum install mariadb -y
+  mysql -u admin -p -h <RDS-Endpoint>
+  CREATE DATABASE student_records;
 USE student_records;
 
 CREATE TABLE RESTART (
-  StudentID INT PRIMARY KEY,
-  StudentName VARCHAR(100),
-  RestartCity VARCHAR(100),
-  GraduationDate DATETIME
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100),
+    RestartCity VARCHAR(100),
+    GraduationDate DATETIME
 );
 
 CREATE TABLE CLOUD_PRACTITIONER (
-  StudentID INT,
-  CertificationDate DATE,
-  FOREIGN KEY (StudentID) REFERENCES RESTART(StudentID)
+    StudentID INT,
+    CertificationDate DATE,
+    FOREIGN KEY (StudentID) REFERENCES RESTART(StudentID)
 );
-
-5. Data Management
-Inserted sample records and retrieved data using SQL queries:
-
-Code
-SELECT * FROM RESTART;
-
-6. SQL Join Operation
-Code
 SELECT
-  R.StudentID,
-  R.StudentName,
-  C.CertificationDate
+    R.StudentID,
+    R.StudentName,
+    C.CertificationDate
 FROM RESTART R
 INNER JOIN CLOUD_PRACTITIONER C
-ON R.StudentID = C.StudentID;
-
-
-🎯 Key Skills Demonstrated
-AWS Cloud Infrastructure
-
-RDS & EC2 configuration
-
-VPC networking & security groups
-
-SQL (DDL, DML, Joins)
-
-Linux command-line operations
-
-Secure cloud database administration
-
-📌 Project Outcome
-
-Successfully deployed a cloud-hosted relational database, configured secure EC2-to-RDS connectivity, designed normalized tables, inserted sample data, and executed SQL joins to retrieve meaningful insights.
-
-👤 Author
-
-Faith Felix Mbodi
-
-Cloud Computing Practioner | AWS Learner | IT Student
+MBODI FAITH FELIX;
